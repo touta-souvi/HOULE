@@ -125,3 +125,405 @@ dialog{border:0;padding:0;background:transparent;color:var(--ink)}dialog::backdr
 .mystats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 4px}.mystats .card{padding:20px}.mystats b{display:block;font:800 clamp(28px,3.4vw,42px) var(--display);letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}.mystats span{color:var(--muted);font-size:13px}
 .linkbtn{display:inline-block;margin-top:12px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);font:600 13px var(--body);text-decoration:none;color:var(--ocean);background:var(--card)}.linkbtn:hover{background:var(--line)}
 @media(max-width:720px){.mystats{grid-template-columns:repeat(2,1fr)}.hero-in:before{inset:-20px -20px 0 -20px}}
+
+/* ==========================================================
+   CORRECTIONS RESPONSIVE — ajoutées sans modifier les styles
+   existants. Elles améliorent l'affichage sur téléphone.
+   ========================================================== */
+
+/* Évite les débordements horizontaux et les éléments trop larges */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+/* Tablettes et petits écrans */
+@media (max-width: 960px) {
+  .wrap {
+    padding-inline: clamp(16px, 4vw, 32px);
+  }
+
+  .head {
+    padding-top: 48px;
+  }
+
+  .bento {
+    gap: 14px;
+    padding-top: 36px;
+    padding-bottom: 64px;
+  }
+
+  .card {
+    min-width: 0;
+  }
+
+  .form {
+    padding: clamp(18px, 3vw, 30px);
+  }
+
+  .stage-wrap {
+    min-height: 300px;
+  }
+}
+
+/* Téléphones */
+@media (max-width: 720px) {
+  body {
+    padding-bottom: 88px;
+    font-size: 15px;
+  }
+
+  .wrap {
+    padding-inline: 16px;
+  }
+
+  .top {
+    position: fixed;
+    top: auto;
+    right: 8px;
+    bottom: 8px;
+    left: 8px;
+    z-index: 50;
+    display: flex;
+    width: auto;
+    gap: 4px;
+    margin: 0;
+    padding: 6px;
+    border-radius: 22px;
+  }
+
+  .brand {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    gap: 3px;
+  }
+
+  .nav a {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 10px 5px;
+    text-align: center;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .hero {
+    min-height: 690px;
+    min-height: min(82svh, 760px);
+    margin-top: 0;
+    padding: 64px 16px 190px;
+  }
+
+  .hero-in {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .hero-in:before {
+    inset: -16px -10px 0;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 10vw, 64px);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+
+  .lede {
+    max-width: 100%;
+    margin-top: 18px;
+    font-size: 16px;
+  }
+
+  .actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .actions .btn {
+    flex: 1 1 150px;
+    min-width: 0;
+    padding-inline: 18px;
+  }
+
+  #water {
+    height: 210px;
+  }
+
+  .head {
+    padding: 42px 0 18px;
+  }
+
+  .head h1 {
+    font-size: clamp(36px, 9vw, 58px);
+    overflow-wrap: anywhere;
+  }
+
+  .head-row {
+    align-items: flex-start;
+  }
+
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 28px 0 54px;
+  }
+
+  .bento > *,
+  .bento > .b-wide,
+  .cond > .card,
+  .cond > .score,
+  .cond > .wide,
+  .dash > .card,
+  .dash > .c4,
+  .dash > .c5,
+  .dash > .c6,
+  .dash > .c7,
+  .dash > .c8,
+  .dash > .c12 {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .card {
+    padding: 20px;
+    border-radius: 22px;
+  }
+
+  .card h2 {
+    font-size: clamp(23px, 6vw, 30px);
+  }
+
+  .stat {
+    min-height: 150px;
+  }
+
+  .mystats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .mystats .card {
+    padding: 16px;
+  }
+
+  .mystats b {
+    font-size: clamp(26px, 7vw, 38px);
+  }
+
+  .stage-wrap {
+    height: 330px;
+    min-height: 280px;
+    margin-top: 8px;
+    border-radius: 20px;
+  }
+
+  .legend3d {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    gap: 6px;
+  }
+
+  .legend3d span {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .form {
+    padding: 18px;
+  }
+
+  .stepper {
+    gap: 6px;
+    margin-bottom: 22px;
+  }
+
+  .stepper li {
+    justify-content: center;
+    min-width: 0;
+    padding: 8px 5px;
+  }
+
+  .stepper i {
+    flex: 0 0 24px;
+  }
+
+  .row,
+  .row.three {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  input,
+  select,
+  textarea {
+    min-width: 0;
+    min-height: 48px;
+    padding: 12px 13px;
+    font-size: 16px;
+  }
+
+  .chips {
+    gap: 8px;
+  }
+
+  .chip span {
+    min-height: 42px;
+    padding: 8px 14px;
+    font-size: 13px;
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 11px 18px;
+  }
+
+  .sess {
+    padding: 16px;
+  }
+
+  .sess .row {
+    align-items: stretch;
+  }
+
+  .dash {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .dash > .kpi {
+    grid-column: span 1;
+  }
+
+  .bars {
+    gap: 7px;
+    height: 180px;
+  }
+
+  .bcol {
+    min-width: 0;
+    font-size: 10px;
+  }
+
+  .table-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    min-width: 560px;
+  }
+
+  .foot {
+    padding: 28px 16px 40px;
+  }
+
+  .toast {
+    right: 16px;
+    bottom: 84px;
+    left: 16px;
+    width: auto;
+    max-width: calc(100% - 32px);
+    padding: 12px 16px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  dialog .card {
+    width: min(420px, calc(100vw - 32px));
+  }
+}
+
+/* Très petits téléphones */
+@media (max-width: 380px) {
+  .wrap {
+    padding-inline: 12px;
+  }
+
+  .top {
+    right: 6px;
+    left: 6px;
+    padding: 5px;
+  }
+
+  .nav a {
+    padding: 10px 3px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding-inline: 12px;
+  }
+
+  .hero h1 {
+    font-size: clamp(34px, 10vw, 44px);
+  }
+
+  .card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .form {
+    padding: 14px;
+  }
+
+  .mystats {
+    gap: 8px;
+  }
+
+  .mystats .card {
+    padding: 13px;
+  }
+
+  .chip span {
+    padding-inline: 11px;
+    font-size: 12px;
+  }
+}
+
+/* Paysage sur téléphone : conserve une navigation utilisable */
+@media (max-width: 900px) and (orientation: landscape) {
+  .hero {
+    min-height: 620px;
+    padding-top: 54px;
+    padding-bottom: 150px;
+  }
+
+  #water {
+    height: 170px;
+  }
+}
+
+/* Respecte le réglage d'accessibilité de réduction des animations */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

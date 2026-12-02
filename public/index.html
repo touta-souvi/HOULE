@@ -1,101 +1,650 @@
+
 <!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Houle : le carnet de session des surfeurs, qui donne à Surfrider les données pour protéger la qualité de l'eau.">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover">
+
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#061b29">
+
+  <meta name="description"
+        content="Houle : le carnet de session des surfeurs, qui donne à Surfrider les données pour protéger la qualité de l'eau.">
+
   <title>Houle — chaque session compte pour l’océan</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Polices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+  <!-- Styles principaux -->
   <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/responsive-fix.css?v=1">
+
+  <!-- Correctifs responsive -->
+  <link rel="stylesheet" href="css/responsive-fix.css?v=2">
 </head>
+
 <body>
-  <div class="mesh" aria-hidden="true"><span class="m1"></span><span class="m2"></span><span class="m3"></span></div>
+
+  <!-- Fond animé -->
+  <div class="mesh" aria-hidden="true">
+    <span class="m1"></span>
+    <span class="m2"></span>
+    <span class="m3"></span>
+  </div>
+
   <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- Navigation -->
   <header class="top">
-    <a class="brand" href="#accueil" aria-label="Houle, accueil"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a58ff"/><stop offset="1" stop-color="#00c2b8"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#bg)"/><path d="M6 24c4-8 7 8 11 0s7 8 11 0 5 4 7 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg><span>Houle</span></a>
-    <nav class="nav" aria-label="Pages"><a href="#accueil">Accueil</a><a href="#conditions">Conditions</a><a href="#session">Ma session</a><a href="#tableau">Vue Surfrider</a></nav>
+
+    <a class="brand" href="#accueil" aria-label="Houle, accueil">
+
+      <svg viewBox="0 0 40 40"
+           width="32"
+           height="32"
+           aria-hidden="true">
+
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0a58ff"/>
+            <stop offset="1" stop-color="#00c2b8"/>
+          </linearGradient>
+        </defs>
+
+        <rect width="40" height="40" rx="12" fill="url(#bg)"/>
+
+        <path d="M6 24c4-8 7 8 11 0s7 8 11 0 5 4 7 0"
+              fill="none"
+              stroke="#fff"
+              stroke-width="3"
+              stroke-linecap="round"/>
+      </svg>
+
+      <span>Houle</span>
+    </a>
+
+    <nav class="nav" aria-label="Pages">
+      <a href="#accueil">Accueil</a>
+      <a href="#conditions">Conditions</a>
+      <a href="#session">Ma session</a>
+      <a href="#tableau">Vue Surfrider</a>
+    </nav>
+
   </header>
 
   <main id="contenu" tabindex="-1">
+
+    <!-- =========================================
+         PAGE 1 : ACCUEIL
+    ========================================== -->
+
     <section id="accueil" class="page">
+
       <div class="hero">
+
         <div class="hero-in">
-          <p class="pill reveal"><i class="live"></i> Pour Surfrider · Nuit de l’Info 2026</p>
-          <h1 class="split" id="hero-title">Chaque session compte pour l’océan.</h1>
-          <p class="lede reveal">Préparez votre session avec la houle, le vent et la marée. Après l’eau, notez en 30 secondes ce que vous avez vu. Vos observations donnent à Surfrider les preuves pour exiger une surveillance toute l’année.</p>
-          <div class="actions reveal"><a class="btn primary mag" href="#session">Noter ma session</a><a class="btn ghost mag" href="#conditions">Voir les conditions</a></div>
+
+          <p class="pill reveal">
+            <i class="live"></i>
+            Pour Surfrider · Nuit de l’Info 2026
+          </p>
+
+          <h1 class="split" id="hero-title">
+            Chaque session compte pour l’océan.
+          </h1>
+
+          <p class="lede reveal">
+            Préparez votre session avec la houle, le vent et la marée.
+            Après l’eau, notez en 30 secondes ce que vous avez vu.
+            Vos observations donnent à Surfrider les preuves pour
+            exiger une surveillance toute l’année.
+          </p>
+
+          <div class="actions reveal">
+
+            <a class="btn primary mag" href="#session">
+              Noter ma session
+            </a>
+
+            <a class="btn ghost mag" href="#conditions">
+              Voir les conditions
+            </a>
+
+          </div>
+
         </div>
+
         <canvas id="stage" aria-hidden="true"></canvas>
         <canvas id="water" aria-hidden="true"></canvas>
+
       </div>
-      <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="mq-track" id="mq"></div>
+      </div>
+
       <div class="wrap">
+
         <div class="bento">
-          <article class="card b-wide reveal"><span class="eyebrow">01 · Préparer</span><h2>Tout ce qu’il faut avant l’eau</h2><p>Houle, période, vent et marée de votre spot, avec les signalements récents des autres surfeurs. Un seul endroit, pas dix onglets.</p><a class="link" href="#conditions">Voir les conditions →</a></article>
-          <article class="card stat reveal"><b data-count="sessions">0</b><span>sessions partagées</span></article>
-          <article class="card stat reveal"><b data-count="hours">0</b><span>heures d’exposition</span></article>
-          <article class="card reveal"><span class="eyebrow">02 · Noter</span><h2>30 secondes, trois étapes</h2><p>Les champs de Surfrider, sans la fiche papier.</p></article>
-          <article class="card alert-card reveal" id="home-alert"><span class="eyebrow">Signalements</span><h2 id="home-alert-t">—</h2><p id="home-alert-p">Chargement…</p></article>
-          <article class="card b-wide reveal"><span class="eyebrow">03 · Faire peser</span><h2>Des données qui servent le plaidoyer</h2><p>Pollution, fréquentation, temps d’exposition et symptômes : Surfrider visualise et exporte tout pour demander une surveillance des eaux à l’année.</p><a class="link" href="#tableau">Voir la vue Surfrider →</a></article>
+
+          <article class="card b-wide reveal">
+
+            <span class="eyebrow">01 · Préparer</span>
+
+            <h2>Tout ce qu’il faut avant l’eau</h2>
+
+            <p>
+              Houle, période, vent et marée de votre spot,
+              avec les signalements récents des autres surfeurs.
+              Un seul endroit, pas dix onglets.
+            </p>
+
+            <a class="link" href="#conditions">
+              Voir les conditions →
+            </a>
+
+          </article>
+
+          <article class="card stat reveal">
+            <b data-count="sessions">0</b>
+            <span>sessions partagées</span>
+          </article>
+
+          <article class="card stat reveal">
+            <b data-count="hours">0</b>
+            <span>heures d’exposition</span>
+          </article>
+
+          <article class="card reveal">
+
+            <span class="eyebrow">02 · Noter</span>
+
+            <h2>30 secondes, trois étapes</h2>
+
+            <p>Les champs de Surfrider, sans la fiche papier.</p>
+
+          </article>
+
+          <article class="card alert-card reveal" id="home-alert">
+
+            <span class="eyebrow">Signalements</span>
+
+            <h2 id="home-alert-t">—</h2>
+
+            <p id="home-alert-p">Chargement…</p>
+
+          </article>
+
+          <article class="card b-wide reveal">
+
+            <span class="eyebrow">03 · Faire peser</span>
+
+            <h2>Des données qui servent le plaidoyer</h2>
+
+            <p>
+              Pollution, fréquentation, temps d’exposition
+              et symptômes : Surfrider visualise et exporte
+              tout pour demander une surveillance des eaux à l’année.
+            </p>
+
+            <a class="link" href="#tableau">
+              Voir la vue Surfrider →
+            </a>
+
+          </article>
+
         </div>
+
       </div>
+
     </section>
+
+
+    <!-- =========================================
+         PAGE 2 : CONDITIONS
+    ========================================== -->
 
     <section id="conditions" class="page" hidden>
+
       <div class="wrap">
-        <header class="head reveal"><p class="eyebrow">Avant la session</p><h1>Conditions du jour</h1>
-          <div class="head-row"><label class="select-wrap">Spot<select id="spot-select"></select></label><span class="badge" id="src-badge"></span></div></header>
-        <div class="card stage-wrap reveal"><canvas id="spot3d" role="img" aria-label="Vue 3D du spot : bateaux, planches et déchets selon les déclarations des surfeurs"></canvas><div class="legend3d" id="legend3d"></div></div>
+
+        <header class="head reveal">
+
+          <p class="eyebrow">Avant la session</p>
+
+          <h1>Conditions du jour</h1>
+
+          <div class="head-row">
+
+            <label class="select-wrap">
+              Spot
+              <select id="spot-select" aria-label="Choisir un spot"></select>
+            </label>
+
+            <span class="badge" id="src-badge"></span>
+
+          </div>
+
+        </header>
+
+        <div class="card stage-wrap reveal">
+
+          <canvas
+            id="spot3d"
+            role="img"
+            aria-label="Vue 3D du spot : bateaux, planches et déchets selon les déclarations des surfeurs">
+          </canvas>
+
+          <div class="legend3d" id="legend3d"></div>
+
+        </div>
+
         <div id="cond" class="bento cond"></div>
+
       </div>
+
     </section>
+
+
+    <!-- =========================================
+         PAGE 3 : MA SESSION
+    ========================================== -->
 
     <section id="session" class="page" hidden>
+
       <div class="wrap narrow">
-        <header class="head reveal"><p class="eyebrow">Après la session</p><h1>Notez votre session</h1><p class="sub">Trois étapes, trente secondes. Les champs avec une étoile sont obligatoires.</p></header>
-        <form id="form" class="card form reveal" novalidate>
-          <ol class="stepper" aria-hidden="true"><li class="on"><i>1</i>Où et quand</li><li><i>2</i>Observations</li><li><i>3</i>Produits</li></ol>
+
+        <header class="head reveal">
+
+          <p class="eyebrow">Après la session</p>
+
+          <h1>Notez votre session</h1>
+
+          <p class="sub">
+            Trois étapes, trente secondes.
+            Les champs avec une étoile sont obligatoires.
+          </p>
+
+        </header>
+
+
+        <form id="form"
+              class="card form reveal"
+              novalidate>
+
+          <ol class="stepper" aria-label="Étapes du formulaire">
+
+            <li class="on">
+              <i>1</i>
+              Où et quand
+            </li>
+
+            <li>
+              <i>2</i>
+              Observations
+            </li>
+
+            <li>
+              <i>3</i>
+              Produits
+            </li>
+
+          </ol>
+
           <p class="sr" id="stepname" aria-live="polite"></p>
+
+
+          <!-- ÉTAPE 1 -->
+
           <div class="step" data-step="0">
-            <div class="row three"><label>Votre nom ou pseudo * <input name="waterman" autocomplete="nickname" maxlength="40" required></label><label>Activité <select name="activity"></select></label><label>Spot * <select name="spotId" required></select></label></div>
-            <div class="row three"><label>Date * <input type="date" name="date" required></label><label>Début * <input type="time" name="start" required></label><label>Fin * <input type="time" name="end" required></label></div>
-            <p class="duration" id="duration" aria-live="polite">Durée : —</p>
+
+            <div class="row three">
+
+              <label>
+                Votre nom ou pseudo *
+                <input name="waterman"
+                       autocomplete="nickname"
+                       maxlength="40"
+                       required>
+              </label>
+
+              <label>
+                Activité
+                <select name="activity"></select>
+              </label>
+
+              <label>
+                Spot *
+                <select name="spotId" required></select>
+              </label>
+
+            </div>
+
+
+            <div class="row three">
+
+              <label>
+                Date *
+                <input type="date" name="date" required>
+              </label>
+
+              <label>
+                Début *
+                <input type="time" name="start" required>
+              </label>
+
+              <label>
+                Fin *
+                <input type="time" name="end" required>
+              </label>
+
+            </div>
+
+            <p class="duration"
+               id="duration"
+               aria-live="polite">
+              Durée : —
+            </p>
+
           </div>
+
+
+          <!-- ÉTAPE 2 -->
+
           <div class="step" data-step="1" hidden>
-            <fieldset><legend>Fréquentation du spot</legend>
-              <div class="row three"><label>Baigneurs <input type="number" name="swimmers" min="0" max="500" value="0" inputmode="numeric"></label><label>Pratiquants nautiques <input type="number" name="waterUsers" min="0" max="500" value="0" inputmode="numeric"></label><label>Bateaux de pêche <input type="number" name="boatsFishing" min="0" max="500" value="0" inputmode="numeric"></label></div>
-              <div class="row"><label>Bateaux de loisir <input type="number" name="boatsLeisure" min="0" max="500" value="0" inputmode="numeric"></label><label>Bateaux à voile <input type="number" name="boatsSail" min="0" max="500" value="0" inputmode="numeric"></label></div></fieldset>
-            <fieldset><legend>Pollution observée</legend><div class="chips" id="pollution"></div><p class="hint" id="poll-hint">Ne cochez que ce que vous avez réellement vu ou senti.</p></fieldset>
+
+            <fieldset>
+
+              <legend>Fréquentation du spot</legend>
+
+              <div class="row three">
+
+                <label>
+                  Baigneurs
+                  <input type="number"
+                         name="swimmers"
+                         min="0"
+                         max="500"
+                         value="0"
+                         inputmode="numeric">
+                </label>
+
+                <label>
+                  Pratiquants nautiques
+                  <input type="number"
+                         name="waterUsers"
+                         min="0"
+                         max="500"
+                         value="0"
+                         inputmode="numeric">
+                </label>
+
+                <label>
+                  Bateaux de pêche
+                  <input type="number"
+                         name="boatsFishing"
+                         min="0"
+                         max="500"
+                         value="0"
+                         inputmode="numeric">
+                </label>
+
+              </div>
+
+              <div class="row">
+
+                <label>
+                  Bateaux de loisir
+                  <input type="number"
+                         name="boatsLeisure"
+                         min="0"
+                         max="500"
+                         value="0"
+                         inputmode="numeric">
+                </label>
+
+                <label>
+                  Bateaux à voile
+                  <input type="number"
+                         name="boatsSail"
+                         min="0"
+                         max="500"
+                         value="0"
+                         inputmode="numeric">
+                </label>
+
+              </div>
+
+            </fieldset>
+
+
+            <fieldset>
+
+              <legend>Pollution observée</legend>
+
+              <div class="chips" id="pollution"></div>
+
+              <p class="hint" id="poll-hint">
+                Ne cochez que ce que vous avez réellement vu ou senti.
+              </p>
+
+            </fieldset>
+
           </div>
+
+
+          <!-- ÉTAPE 3 -->
+
           <div class="step" data-step="2" hidden>
-            <fieldset><legend>Produits utilisés dans la journée</legend><div class="chips" id="products"></div></fieldset>
-            <label id="other-wrap" hidden>Précisez l’autre produit <input name="productOther" maxlength="60"></label>
-            <label>Remarques <textarea name="notes" rows="3" maxlength="400" placeholder="Ce que vous avez observé dans l’eau ou sur la plage…"></textarea></label>
+
+            <fieldset>
+
+              <legend>Produits utilisés dans la journée</legend>
+
+              <div class="chips" id="products"></div>
+
+            </fieldset>
+
+
+            <label id="other-wrap" hidden>
+              Précisez l’autre produit
+              <input name="productOther" maxlength="60">
+            </label>
+
+
+            <label>
+              Remarques
+
+              <textarea name="notes"
+                        rows="3"
+                        maxlength="400"
+                        placeholder="Ce que vous avez observé dans l’eau ou sur la plage…">
+              </textarea>
+
+            </label>
+
           </div>
-          <p class="error" id="form-error" role="alert" hidden></p>
-          <div class="actions"><button type="button" class="btn ghost" id="prev" hidden>Retour</button><button type="button" class="btn primary mag" id="next">Continuer</button><button type="submit" class="btn primary mag" id="send" hidden>Envoyer ma session</button></div>
+
+
+          <p class="error"
+             id="form-error"
+             role="alert"
+             hidden>
+          </p>
+
+
+          <div class="actions">
+
+            <button type="button"
+                    class="btn ghost"
+                    id="prev"
+                    hidden>
+              Retour
+            </button>
+
+            <button type="button"
+                    class="btn primary mag"
+                    id="next">
+              Continuer
+            </button>
+
+            <button type="submit"
+                    class="btn primary mag"
+                    id="send"
+                    hidden>
+              Envoyer ma session
+            </button>
+
+          </div>
+
         </form>
-        <div id="thanks" class="card thanks" hidden tabindex="-1"></div>
-        <section class="carnet reveal" aria-labelledby="carnet-t"><h2 id="carnet-t">Mon carnet · suivi après session</h2><p class="sub">Un symptôme apparu plus tard (otite, gastro, irritation) ? Ajoutez-le ici : c’est la donnée la plus précieuse pour Surfrider.</p><div id="carnet"></div></section>
+
+
+        <div id="thanks"
+             class="card thanks"
+             hidden
+             tabindex="-1">
+        </div>
+
+
+        <!-- CARNET DE SUIVI -->
+
+        <section class="carnet reveal"
+                 aria-labelledby="carnet-t">
+
+          <h2 id="carnet-t">
+            Mon carnet · suivi après session
+          </h2>
+
+          <p class="sub">
+            Un symptôme apparu plus tard (otite, gastro, irritation) ?
+            Ajoutez-le ici : c’est la donnée la plus précieuse pour Surfrider.
+          </p>
+
+          <div id="carnet"></div>
+
+        </section>
+
       </div>
+
     </section>
+
+
+    <!-- =========================================
+         PAGE 4 : VUE SURFRIDER
+    ========================================== -->
 
     <section id="tableau" class="page" hidden>
+
       <div class="wrap">
-        <header class="head reveal"><p class="eyebrow">Vue Surfrider</p><h1>Tableau de bord</h1>
-          <div class="actions"><button class="btn primary mag" data-dl="/api/export.csv" data-file="houle-sessions.csv">Exporter en CSV</button><button class="btn ghost mag" data-dl="/api/export.json" data-file="houle-sessions.json">Exporter en JSON</button></div></header>
+
+        <header class="head reveal">
+
+          <p class="eyebrow">Vue Surfrider</p>
+
+          <h1>Tableau de bord</h1>
+
+          <div class="actions">
+
+            <button class="btn primary mag"
+                    data-dl="/api/export.csv"
+                    data-file="houle-sessions.csv">
+              Exporter en CSV
+            </button>
+
+            <button class="btn ghost mag"
+                    data-dl="/api/export.json"
+                    data-file="houle-sessions.json">
+              Exporter en JSON
+            </button>
+
+          </div>
+
+        </header>
+
+
         <p class="note" id="demo-note" hidden></p>
+
         <div id="dash" class="bento dash"></div>
+
       </div>
+
     </section>
+
   </main>
 
-  <footer class="foot"><p>Houle · Nuit de l’Info 2026 · inspiré du sujet 2020 « Suivre l’activité des surfeurs et l’exposition à leur milieu ». Projet étudiant, non affilié à Surfrider.</p></footer>
-  <dialog id="auth"><form method="dialog" class="card"><h2>Accès Surfrider</h2><p>Les exports sont réservés à l’association. Saisissez le jeton d’accès.</p><label>Jeton <input type="password" id="token" autocomplete="off"></label><div class="actions"><button class="btn ghost" value="">Annuler</button><button class="btn primary" value="ok">Valider</button></div></form></dialog>
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
+  <footer class="foot">
+
+    <p>
+      Houle · Nuit de l’Info 2026 · inspiré du sujet 2020
+      « Suivre l’activité des surfeurs et l’exposition à leur milieu ».
+      Projet étudiant, non affilié à Surfrider.
+    </p>
+
+  </footer>
+
+
+  <!-- =========================================
+       DIALOGUE AUTHENTIFICATION
+  ========================================== -->
+
+  <dialog id="auth">
+
+    <form method="dialog" class="card">
+
+      <h2>Accès Surfrider</h2>
+
+      <p>
+        Les exports sont réservés à l’association.
+        Saisissez le jeton d’accès.
+      </p>
+
+      <label>
+        Jeton
+        <input type="password"
+               id="token"
+               autocomplete="off">
+      </label>
+
+      <div class="actions">
+
+        <button class="btn ghost" value="">
+          Annuler
+        </button>
+
+        <button class="btn primary" value="ok">
+          Valider
+        </button>
+
+      </div>
+
+    </form>
+
+  </dialog>
+
+
+  <!-- Notifications -->
+  <div class="toast"
+       id="toast"
+       role="status"
+       aria-live="polite"
+       hidden>
+  </div>
+
+
+  <!-- Application JavaScript -->
   <script type="module" src="js/app.js?v=3"></script>
+
 </body>
 </html>
