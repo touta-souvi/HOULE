@@ -1,0 +1,17 @@
+{
+  "name": "houle",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Houle — carnet de session pour surfeurs, au service de Surfrider (Nuit de l'Info 2026, sujet 2020)",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/api.test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
